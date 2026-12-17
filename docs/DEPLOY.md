@@ -101,10 +101,10 @@ sudo certbot --nginx -d expim.centerai.eu
 1. На сервере:
 
 ```bash
-curl -sI https://expim.centerai.eu/
+curl -s -o /dev/null -w "%{http_code}\n" https://expim.centerai.eu/
 ```
 
-Первая строка должна быть `HTTP/2 200` (или `HTTP/1.1 200 OK`).
+Должно появиться `200`. (Не используйте `curl -I`: он шлёт HEAD-запрос, на который приложение отвечает `405`, хотя сайт работает.)
 
 2. Откройте https://expim.centerai.eu в браузере: появится дашборд с демо-данными и замком в адресной строке.
 Если вместо этого открывается другой сайт — проверьте, что файл из шага 4 лежит в `/etc/nginx/sites-enabled/` (`ls /etc/nginx/sites-enabled`).
