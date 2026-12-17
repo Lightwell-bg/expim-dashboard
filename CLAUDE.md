@@ -234,3 +234,4 @@ no invented placeholders, and end with a verification command.
 - Demo data is December 2026. Seed only into a DB with no operations, seed + FIFO + `seeded` flag in one transaction.
 - Docs for this task: a single README.md (user decision 2026-12-17); no README_RU.md / QUICK_START.md. SESSION_HANDOFF.md only for a separate follow-up check.
 - GET /report reads financials and stock in one read transaction.
+- Deploy target (user decision 2026-12-17): subdomain expim.centerai.eu on own VPS 37.27.13.102 (same host as vira.centerai.eu; host nginx + certbot, Docker), HTTPS certificate, OPEN access without password ("Нет, открытый доступ"). DNS for centerai.eu is managed at adman.com. Do not touch other projects on the server.

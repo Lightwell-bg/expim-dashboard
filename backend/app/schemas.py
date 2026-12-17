@@ -10,7 +10,8 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from . import money
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-QTY_MAX = 1_000_000
+QTY_MAX = 100_000
+ID_MAX = 9_223_372_036_854_775_807  # SQLite INTEGER upper bound
 
 
 class ApiValidationError(Exception):
@@ -60,12 +61,14 @@ def _qty(value: Any) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError("Количество должно быть целым числом")
     if not 1 <= value <= QTY_MAX:
-        raise ValueError(f"Количество должно быть от 1 до {QTY_MAX}")
+        raise ValueError("Количество должно быть от 1 до 100 000")
     return value
 
 
 def _id(value: Any) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError("Нужно выбрать значение из списка")
+    if not 1 <= value <= ID_MAX:
         raise ValueError("Нужно выбрать значение из списка")
     return value
 

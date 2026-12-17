@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
-MAX_KOP = 100_000_000_000  # 1 billion rubles per single value — sanity upper bound
+MAX_KOP = 1_000_000_000  # 10 million rubles per single value; keeps JSON sums below 2**53
 
 _SPACES = re.compile(r"[\s  ]")
 _PATTERN = re.compile(r"^\d+(\.\d{1,2})?$")
@@ -41,7 +41,7 @@ def parse_rub_to_kop(value: object) -> int:
     except InvalidOperation as exc:  # pragma: no cover - guarded by regex
         raise MoneyError("Некорректная сумма") from exc
     if kop > MAX_KOP:
-        raise MoneyError("Сумма слишком большая")
+        raise MoneyError("Сумма слишком большая: не более 10 000 000 ₽")
     return kop
 
 

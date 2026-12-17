@@ -60,7 +60,7 @@ export function ReceiptsBlock(props: { period: Period; version: number }) {
         </button>
       </div>
       {err && <p className="field-error">{err}</p>}
-      <p className="note">Текущий остаток — состояние партии на сегодня, независимо от выбранного периода</p>
+      <p className="note">Текущий остаток — остаток партии с учётом всех внесённых продаж, независимо от выбранного периода. Остатки на конкретную дату — в блоке «Остатки на …».</p>
       <Async remote={remote}>
         {(d) =>
           d.items.length === 0 ? (

@@ -173,3 +173,32 @@ def test_init_db_skips_seed_when_operations_exist(db_file):
     assert c.execute("SELECT COUNT(*) FROM sales").fetchone()[0] == 0
     assert c.execute("SELECT value FROM app_meta WHERE key='seeded'").fetchone()[0] == "1"
     c.close()
+
+
+def test_qty_over_limit_422(client):
+    r = client.post("/api/sales", json={**SALE, "qty": 100001})
+    assert r.status_code == 422
+    assert "qty" in r.json()["error"]["fields"]
+
+
+def test_money_limit():
+    assert money.parse_rub_to_kop("10000000") == 1_000_000_000
+    with pytest.raises(money.MoneyError):
+        money.parse_rub_to_kop("10000000.01")
+
+
+def test_unit_price_over_limit_422(client):
+    r = client.post("/api/sales", json={**SALE, "unit_price": "10000000.01"})
+    assert r.status_code == 422
+    assert "unit_price" in r.json()["error"]["fields"]
+
+
+def test_huge_ids_422(client):
+    r = client.post("/api/sales", json={**SALE, "product_id": 9223372036854775808})
+    assert r.status_code == 422
+    assert "product_id" in r.json()["error"]["fields"]
+    r = client.post("/api/receipts", json={**RECEIPT, "product_id": 9223372036854775808})
+    assert r.status_code == 422
+    r = client.get("/api/sales", params={"date_from": "2026-12-01", "date_to": "2026-12-31",
+                                          "product_id": 9223372036854775808})
+    assert r.status_code == 422

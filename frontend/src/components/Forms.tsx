@@ -90,7 +90,7 @@ function checkCommon(date: string, productId: string, qty: string): Record<strin
   const e: Record<string, string> = {}
   if (!date) e.date = 'Укажите дату'
   if (!productId) e.product_id = 'Выберите товар'
-  if (!/^\d+$/.test(qty) || Number(qty) < 1) e.qty = 'Введите целое число не меньше 1'
+  if (!/^\d+$/.test(qty) || Number(qty) < 1 || Number(qty) > 100000) e.qty = 'Введите целое число от 1 до 100 000'
   return e
 }
 
@@ -132,7 +132,7 @@ function ReceiptForm(props: Props) {
         </select>
       </Field>
       <Field label="Количество" error={f.qty}>
-        <input type="number" step={1} min={1} value={qty} onChange={(e) => setQty(e.target.value)} required />
+        <input type="number" step={1} min={1} max={100000} value={qty} onChange={(e) => setQty(e.target.value)} required />
       </Field>
       <Field label="Цена закупки за ед., ₽" error={f.unit_cost}>
         <input type="text" inputMode="decimal" value={cost} onChange={(e) => setCost(e.target.value)} placeholder="например, 1 500,50" />
@@ -216,7 +216,7 @@ function SaleForm(props: Props & { marketplaces: Marketplace[] }) {
         </select>
       </Field>
       <Field label="Количество" error={f.qty}>
-        <input type="number" step={1} min={1} value={qty} onChange={(e) => setQty(e.target.value)} required />
+        <input type="number" step={1} min={1} max={100000} value={qty} onChange={(e) => setQty(e.target.value)} required />
       </Field>
       {money('Цена продажи за ед., ₽', price, setPrice, f.unit_price)}
       {money('Комиссия, ₽', commission, setCommission, f.commission)}

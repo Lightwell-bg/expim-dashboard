@@ -53,8 +53,8 @@ def report(date_from: str, date_to: str, conn: sqlite3.Connection = Conn) -> dic
 def sales(
     date_from: str,
     date_to: str,
-    product_id: int | None = Query(None),
-    marketplace_id: int | None = Query(None),
+    product_id: int | None = Query(None, ge=1, le=9223372036854775807),
+    marketplace_id: int | None = Query(None, ge=1, le=9223372036854775807),
     conn: sqlite3.Connection = Conn,
 ) -> dict:
     schemas.check_period(date_from, date_to)

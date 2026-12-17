@@ -1,0 +1,19 @@
+services:
+  expim:
+    build: .
+    container_name: expim-dashboard
+    # Localhost only: the host nginx proxies https://expim.centerai.eu to this port
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - expim_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  expim_data:
