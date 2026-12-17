@@ -4,7 +4,7 @@ services:
     container_name: expim-dashboard
     # Localhost only: the host nginx proxies https://expim.centerai.eu to this port
     ports:
-      - "127.0.0.1:8010:8000"
+      - "127.0.0.1:18010:8000"
     volumes:
       - expim_data:/data
     restart: unless-stopped
